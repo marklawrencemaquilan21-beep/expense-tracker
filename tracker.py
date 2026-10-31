@@ -1,4 +1,4 @@
-# Module 3 - Laboratory 4: The Tracker Does Math
+# Module 4 - Laboratory 5: The Menu Comes Alive
 # Author: MARK LAWRENCE N. MAQUILAN
 # A simple expense tracker that calculates, subtotal, average, tax, and budget.
 
@@ -9,74 +9,66 @@ print("\t EXPENSE TRACKER")
 print("\tYour wallet buddy.")
 print("=" * 40)
 
-print("MAIN MENU")
-print(f"\t[1] {'Add an expense':<20} (coming soon)")
-print(f"\t[2] {'View all expenses':<20} (coming soon)")
-print(f"\t[3] {'Show total spent':<20} (coming soon)")
-print(f"\t[4] {'Exit':<20} (coming soon)")
-
-
 name = input("\nWhat's your name? ")
-print(f"Welcome, {name}! Let's log your two expenses.\n")
+tax_percent = float(input("\nTax rate %? "))
+budget = float(input("How much is your budget? "))
+print(f"Welcome, {name}!\n")
 
 subtotal = 0
+count = 0
 
-item1 = input("What's your first expense? ")
-amount1 = float(input(f"Amount of {item1}? "))
-if amount1 > 200:
-    print("Huge expense.")
-elif amount1 > 100:
-    print("Big expense. ")
-elif amount1 > 50:
-    print("Moderate expense.")
-else:
-    print("Small expense.")
-subtotal += amount1
+while True:
+    print("\nMAIN MENU")
+    print("  [1] Add and expense")
+    print("  [2] View all expense (coming soon)")
+    print("  [3] Show total spent")
+    print("  [4] Exit")
 
-item2 = input("\nWhat's your second expense? ")
-amount2 = float(input(f"Amount of {item2}? "))
-if amount2 > 200:
-    print("Huge expense.")
-elif amount2 > 100:
-    print("Big expense. ")
-elif amount2 > 50:
-    print("Moderate expense.")
-else:
-    print("Small expense.")
-subtotal += amount2
+    choice = input("Choose 1-4: ")
 
-if amount1 > 100 and amount2 > 100:
-    print("Two big expenses!.")
+    if choice == "1":
+        amount = float(input("Amount? "))
+        subtotal += amount
+        count += 1
 
-average = subtotal / 2
+        if amount > 200:
+            print("Huge expense.")
+        elif amount > 100:
+         print("Big expense. ")
+        elif amount > 50:
+            print("Moderate expense.")
+        else:
+            print("Small expense.")
 
-tax_rate = float(input("\nTax rate %? "))
-tax = subtotal * (tax_rate / 100)
+    elif choice == "2":
+        print("  Coming soon: the tracker can't remember each item yet.")
 
-total = subtotal + tax
+    elif choice == "3":
+        tax = subtotal * (tax_percent / 100)
+        total = subtotal + tax
+        over_budget = total > budget
 
-budget = float(input("How much is your budget? "))
-over_budget = total > budget
+        print(f"  Expenses:     {count}")
+        print(f"  Subtotal:     Php {subtotal:.2f}")
+        print(f"  Tax ({tax_percent}%):\tPhp {tax:.2f}")
+        print(f"  Grand total:  Php {total:.2f}")        
 
-print("\n" + "-" * 40)
-print("SUMMARY\n")
-print(f"\t- {item1:<14}: Php {amount1}")
-print(f"\t- {item2:<14}: Php {amount2}\n")
-print(f"Subtotal\t\t: Php {subtotal:.2f}")
-print(f"Average\t\t\t: Php {average:.2f}")
-print(f"Tax ({tax_rate}%)\t\t: Php{tax:.2f}")
-print(f"Grand total\t\t: Php {total:.2f}")
+        if over_budget:
+            over_amount = total - budget
+            print(f"Over budget by Php {over_amount:.2f}!")
+        elif total > (0.90 * budget):
+            left = budget - total
+            print(f"Careful: only Php {left:.2f} left.")
+        else:
+            left = budget - total
+            print(f"Within budget. Php {left:.2f} left.")
+    elif choice == "4":
+        print(f"Goodbye, {name}!")
+        break
 
-if over_budget:
-    over_amount = total - budget
-    print(f"Over budget by Php {over_amount:.2f}!")
-elif total > (0.90 * budget):
-    left = budget - total
-    print(f"Careful: only Php {left:.2f} left.")
-else:
-    left = budget - total
-    print(f"Within budget. Php {left:.2f} left.")
+    else:
+        print("  Please choose 1,2,3,or 4.")
 
 print("-" * 40)
-print(f"Made by: {author} | Installment 3")
+print(f"Made by: {author} | Installment 5")
 print("=" * 40)
