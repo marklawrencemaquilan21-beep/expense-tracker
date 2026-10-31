@@ -1,4 +1,4 @@
-# Module 1 - Laboratory 3: The Tracker Does Math
+# Module 3 - Laboratory 4: The Tracker Does Math
 # Author: MARK LAWRENCE N. MAQUILAN
 # A simple expense tracker that calculates, subtotal, average, tax, and budget.
 
@@ -22,35 +22,60 @@ print(f"Welcome, {name}! Let's log your two expenses.\n")
 subtotal = 0
 
 item1 = input("What's your first expense? ")
-amount1 = float(input(f"Amount of your {item1}? "))
+amount1 = float(input(f"Amount of {item1}? "))
+if amount1 > 200:
+    print("Huge expense.")
+elif amount1 > 100:
+    print("Big expense. ")
+elif amount1 > 50:
+    print("Moderate expense.")
+else:
+    print("Small expense.")
 subtotal += amount1
 
 item2 = input("\nWhat's your second expense? ")
-amount2 = float(input(f"Amount of your {item2}? "))
+amount2 = float(input(f"Amount of {item2}? "))
+if amount2 > 200:
+    print("Huge expense.")
+elif amount2 > 100:
+    print("Big expense. ")
+elif amount2 > 50:
+    print("Moderate expense.")
+else:
+    print("Small expense.")
 subtotal += amount2
+
+if amount1 > 100 and amount2 > 100:
+    print("Two big expenses!.")
 
 average = subtotal / 2
 
-tax_rate = float(input("\nTax rate in %? "))
+tax_rate = float(input("\nTax rate %? "))
 tax = subtotal * (tax_rate / 100)
 
 total = subtotal + tax
 
 budget = float(input("How much is your budget? "))
-budget_limit = total > budget
-
-left = budget - total
+over_budget = total > budget
 
 print("\n" + "-" * 40)
-print("SUMMARY")
-print(f"\t- {item1:<20}: Php {amount1}")
-print(f"\t- {item2:<20}: Php {amount2}\n")
-print(f"\tSubtotal\t\t: Php {subtotal:.2f}")
-print(f"\tAverage\t\t\t: {average:.2f}")
-print(f"\tTax ({tax_rate}%)\t\t: Php{tax:.2f}")
-print(f"\tTotal Amount\t\t: Php {total:.2f}")
-print(f"\tam I over-budget?\t: {budget_limit}")
-print(f"\tTotal budget left\t: Php {left:.2f}")
+print("SUMMARY\n")
+print(f"\t- {item1:<14}: Php {amount1}")
+print(f"\t- {item2:<14}: Php {amount2}\n")
+print(f"Subtotal\t\t: Php {subtotal:.2f}")
+print(f"Average\t\t\t: Php {average:.2f}")
+print(f"Tax ({tax_rate}%)\t\t: Php{tax:.2f}")
+print(f"Grand total\t\t: Php {total:.2f}")
+
+if over_budget:
+    over_amount = total - budget
+    print(f"Over budget by Php {over_amount:.2f}!")
+elif total > (0.90 * budget):
+    left = budget - total
+    print(f"Careful: only Php {left:.2f} left.")
+else:
+    left = budget - total
+    print(f"Within budget. Php {left:.2f} left.")
 
 print("-" * 40)
 print(f"Made by: {author} | Installment 3")
