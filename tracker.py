@@ -1,6 +1,6 @@
-# Module 5 & 6 - Laboratory 6 (Installment 6): Every Job a Function 
+# Module 5 & 6 - Laboratory 6 (Installment 7): Remembers and Never Crashes
 # Author: MARK LAWRENCE N. MAQUILAN
-# An expense tracker organized into functions using a list of expense dictionaries.
+# A persistent, input-validated expense tracker backed by expense.csv.
 
 
 def print_banner():
@@ -12,14 +12,14 @@ def print_banner():
 def print_menu():
     print("\nMAIN MENU")
     print("  [1] Add an expense")
-    print("  [2] View all  expenses")
+    print("  [2] View all expenses")
     print("  [3] Show total spent")
     print("  [4] Exit")
 
 def print_footer(name):
     print(f"Goodbye, {name}!")
     print("-" * 40)
-    print("Made by: MARK LAWRENCE N. MAQUILAN | Installment 6")
+    print("Made by: MARK LAWRENCE N. MAQUILAN | Installment 7")
     print("=" * 40)
 
 def calculate_tax(subtotal, tax_percent):
@@ -34,13 +34,44 @@ def size_message(amount):
         return "Moderate expense"
     else:
         return "Small expense"
+def ask_number(prompt):
+    while True:
+        try:
+            return float(input(prompt).strip())
+        except ValueError:
+            print(" Please enter a valid number, e.g. 4.50")
+
+def load_expenses():
+    expenses = []
+    try:
+        with open("expenses.csv", "r") as file:
+            for line in file:
+                cleaned = line.strip()
+                if cleaned == "":
+                    continue
+                parts = cleaned.split(",")
+                record = {
+                    "item": parts[0],
+                    "amount": float(parts[1]),
+                    "category": parts[2]
+                }
+                expenses.append(record)
+    except FileNotFoundError:
+        print("No saved expenses yet.")
+    return expenses
+
+def save_expenses(expenses):
+    with open("expenses.csv", "w") as file:
+        for expense in expenses:
+            file.write(f"{expense['item']},{expense['amount']},{expense['category']}\n")
 
 def add_expense(expenses):
-    item = input("Item? ")
-    amount = float(input("Amount? "))
-    category = input("Category? ")
+    item = input("Item? ").strip().replace(",", "")
+    amount = ask_number("Amount? ")
+    category = input("Category? ").strip().lower()
     record = {"item": item, "amount": amount, "category": category}
     expenses.append(record)
+    save_expenses(expenses)
     print(f"  {size_message(amount)}")
 
 def show_expenses(expenses):
@@ -78,17 +109,17 @@ def show_total(expenses, tax_percent, budget):
         print(f" Within budget. ${left:.2f} left.")
 
 def main():
-    expenses = []
     print_banner()
+    expenses = load_expenses()
 
-    name = input("What is your name? ")
-    tax_percent = float(input("Tax rate (%)? "))
-    budget = float(input("Your budget? "))
+    name = input("What is your name? ").strip().title()
+    tax_percent = ask_number("Tax rate (%)? ")
+    budget = ask_number("Your budget? ")
     print(f"\nWelcome, {name}!")
 
     while True:
         print_menu()
-        choice = input ("\nChoose 1-4: ")
+        choice = input ("\nChoose 1-4: ").strip().strip()
 
         if choice == "1":
             add_expense(expenses)
